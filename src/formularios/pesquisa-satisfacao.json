@@ -1,0 +1,97 @@
+{
+  "id": "pesquisa-satisfacao",
+  "titulo": "Pesquisa de satisfação",
+  "descricao": "Avaliação da última compra. Leva cerca de dois minutos.",
+  "campos": [
+    {
+      "id": "data_compra",
+      "rotulo": "Data da compra",
+      "tipo": "data",
+      "descricao": "Dia em que a compra foi realizada, conforme a nota fiscal.",
+      "obrigatorio": true,
+      "min": "2026-01-01"
+    },
+    {
+      "id": "canal",
+      "rotulo": "Onde comprou",
+      "tipo": "selecao",
+      "descricao": "Canal em que a compra foi feita.",
+      "obrigatorio": true,
+      "opcoes": [
+        { "valor": "loja", "rotulo": "Loja física" },
+        { "valor": "site", "rotulo": "Site" },
+        { "valor": "app", "rotulo": "Aplicativo" }
+      ]
+    },
+    {
+      "id": "nota",
+      "rotulo": "Nota de 0 a 10",
+      "tipo": "numero",
+      "descricao": "Nota geral da experiência, de 0 a 10, em que 10 é excelente.",
+      "obrigatorio": true,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "melhorar",
+      "rotulo": "O que podemos melhorar",
+      "tipo": "texto",
+      "descricao": "Aparece para notas abaixo de 7. Descreva o que deu errado na compra ou na entrega.",
+      "obrigatorio": true,
+      "min": 20,
+      "max": 600,
+      "condicao": { "campo": "nota", "operador": "menor", "valor": "7" }
+    },
+    {
+      "id": "aspectos",
+      "rotulo": "O que mais pesou na nota",
+      "tipo": "multipla",
+      "descricao": "Aspectos que mais influenciaram a nota. Marque até dois.",
+      "obrigatorio": true,
+      "min": 1,
+      "max": 2,
+      "opcoes": [
+        { "valor": "atendimento", "rotulo": "Atendimento" },
+        { "valor": "prazo", "rotulo": "Prazo de entrega" },
+        { "valor": "preco", "rotulo": "Preço" },
+        { "valor": "qualidade", "rotulo": "Qualidade do produto" }
+      ]
+    },
+    {
+      "id": "atraso_dias",
+      "rotulo": "Quantos dias de atraso",
+      "tipo": "numero",
+      "descricao": "Aparece quando o prazo de entrega pesou na nota. Dias de atraso em relação ao prometido. Ex.: 3",
+      "min": 0,
+      "max": 60,
+      "condicao": { "campo": "aspectos", "operador": "contem", "valor": "prazo" }
+    },
+    {
+      "id": "comentario",
+      "rotulo": "Comentário",
+      "tipo": "texto",
+      "descricao": "Comentário livre sobre a compra, opcional.",
+      "max": 500
+    },
+    {
+      "id": "contato",
+      "rotulo": "Podemos falar com você sobre a resposta?",
+      "tipo": "selecao",
+      "descricao": "Autoriza a equipe a entrar em contato sobre esta avaliação.",
+      "obrigatorio": true,
+      "opcoes": [
+        { "valor": "sim", "rotulo": "Sim" },
+        { "valor": "nao", "rotulo": "Não" }
+      ]
+    },
+    {
+      "id": "email_contato",
+      "rotulo": "E-mail para contato",
+      "tipo": "texto",
+      "descricao": "E-mail para a equipe responder sobre a avaliação. Ex.: cliente@exemplo.com",
+      "obrigatorio": true,
+      "padrao": { "regex": "[^\\s@]+@[^\\s@]+\\.[^\\s@]+", "mensagem": "E-mail inválido." },
+      "condicao": { "campo": "contato", "operador": "igual", "valor": "sim" }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "solicitacao-reembolso",
+  "titulo": "Solicitação de reembolso",
+  "descricao": "Reembolso de despesas de trabalho pagas pelo próprio colaborador. Uma despesa por solicitação.",
+  "campos": [
+    {
+      "id": "matricula",
+      "rotulo": "Matrícula",
+      "tipo": "texto",
+      "descricao": "Matrícula do colaborador: duas letras maiúsculas e quatro números. Ex.: AB1234",
+      "obrigatorio": true,
+      "padrao": { "regex": "[A-Z]{2}\\d{4}", "mensagem": "Use duas letras maiúsculas e quatro números, como AB1234." }
+    },
+    {
+      "id": "categoria",
+      "rotulo": "Categoria",
+      "tipo": "selecao",
+      "descricao": "Tipo da despesa. Combustível e pedágio entram em transporte.",
+      "obrigatorio": true,
+      "opcoes": [
+        { "valor": "transporte", "rotulo": "Transporte" },
+        { "valor": "alimentacao", "rotulo": "Alimentação" },
+        { "valor": "hospedagem", "rotulo": "Hospedagem" },
+        { "valor": "outro", "rotulo": "Outro" }
+      ]
+    },
+    {
+      "id": "categoria_outro",
+      "rotulo": "Qual despesa",
+      "tipo": "texto",
+      "descricao": "Nome da despesa quando a categoria é outro. Ex.: Material para treinamento",
+      "obrigatorio": true,
+      "min": 3,
+      "max": 80,
+      "condicao": { "campo": "categoria", "operador": "igual", "valor": "outro" }
+    },
+    {
+      "id": "data_despesa",
+      "rotulo": "Data da despesa",
+      "tipo": "data",
+      "descricao": "Dia em que a despesa ocorreu, igual ao do comprovante.",
+      "obrigatorio": true,
+      "min": "2026-01-01"
+    },
+    {
+      "id": "valor",
+      "rotulo": "Valor (R$)",
+      "tipo": "numero",
+      "descricao": "Valor total pago, em reais, igual ao do comprovante. Limite de R$ 5.000 por solicitação. Ex.: 89.90",
+      "obrigatorio": true,
+      "min": 0.01,
+      "max": 5000
+    },
+    {
+      "id": "viagem",
+      "rotulo": "A despesa foi em viagem?",
+      "tipo": "selecao",
+      "descricao": "Viagem a trabalho fora da cidade-sede.",
+      "obrigatorio": true,
+      "opcoes": [
+        { "valor": "sim", "rotulo": "Sim" },
+        { "valor": "nao", "rotulo": "Não" }
+      ]
+    },
+    {
+      "id": "destino",
+      "rotulo": "Cidade de destino",
+      "tipo": "texto",
+      "descricao": "Cidade e estado da viagem. Ex.: Curitiba/PR",
+      "obrigatorio": true,
+      "min": 3,
+      "max": 80,
+      "condicao": { "campo": "viagem", "operador": "igual", "valor": "sim" }
+    },
+    {
+      "id": "justificativa",
+      "rotulo": "Justificativa",
+      "tipo": "texto",
+      "descricao": "Descreva o motivo da despesa e como ela se relaciona com o trabalho.",
+      "obrigatorio": true,
+      "min": 20,
+      "max": 600
+    },
+    {
+      "id": "comprovante",
+      "rotulo": "Comprovante",
+      "tipo": "upload",
+      "descricao": "Nota fiscal ou recibo legível, em PDF ou imagem.",
+      "obrigatorio": true,
+      "extensoes": [".pdf", ".jpg", ".png"],
+      "tamanhoMaximoKb": 4096
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "id": "cadastro-cliente",
+  "titulo": "Cadastro de cliente",
+  "descricao": "Abertura de cadastro na Loja Exemplo. Pessoa física informa CPF; pessoa jurídica informa CNPJ e razão social.",
+  "campos": [
+    {
+      "id": "tipo_pessoa",
+      "rotulo": "Tipo de cliente",
+      "tipo": "selecao",
+      "descricao": "Pessoa física para compras próprias, pessoa jurídica para compras de empresa com nota no CNPJ.",
+      "obrigatorio": true,
+      "opcoes": [
+        { "valor": "pf", "rotulo": "Pessoa física" },
+        { "valor": "pj", "rotulo": "Pessoa jurídica" }
+      ]
+    },
+    {
+      "id": "nome",
+      "rotulo": "Nome completo",
+      "tipo": "texto",
+      "descricao": "Nome e sobrenome da pessoa responsável pelo cadastro, como no documento.",
+      "obrigatorio": true,
+      "min": 5,
+      "max": 120,
+      "padrao": { "regex": "\\p{L}+(?:[ '-]\\p{L}+)+", "mensagem": "Informe nome e sobrenome, só com letras." }
+    },
+    {
+      "id": "cpf",
+      "rotulo": "CPF",
+      "tipo": "texto",
+      "descricao": "CPF da pessoa física, com pontos e traço.",
+      "obrigatorio": true,
+      "padrao": { "regex": "\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}", "mensagem": "Use o formato 000.000.000-00." },
+      "condicao": { "campo": "tipo_pessoa", "operador": "igual", "valor": "pf" }
+    },
+    {
+      "id": "cnpj",
+      "rotulo": "CNPJ",
+      "tipo": "texto",
+      "descricao": "CNPJ da empresa, com pontos, barra e traço.",
+      "obrigatorio": true,
+      "padrao": { "regex": "\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}", "mensagem": "Use o formato 00.000.000/0000-00." },
+      "condicao": { "campo": "tipo_pessoa", "operador": "igual", "valor": "pj" }
+    },
+    {
+      "id": "razao_social",
+      "rotulo": "Razão social",
+      "tipo": "texto",
+      "descricao": "Nome registrado da empresa, como aparece no cartão do CNPJ.",
+      "obrigatorio": true,
+      "min": 3,
+      "max": 150,
+      "condicao": { "campo": "tipo_pessoa", "operador": "igual", "valor": "pj" }
+    },
+    {
+      "id": "email",
+      "rotulo": "E-mail",
+      "tipo": "texto",
+      "descricao": "E-mail para receber notas e avisos de entrega. Ex.: marina.lopes@exemplo.com",
+      "obrigatorio": true,
+      "max": 120,
+      "padrao": { "regex": "[^\\s@]+@[^\\s@]+\\.[^\\s@]+", "mensagem": "E-mail inválido." }
+    },
+    {
+      "id": "telefone",
+      "rotulo": "Celular",
+      "tipo": "texto",
+      "descricao": "Celular com DDD, usado só para avisos do pedido. Ex.: (11) 98765-4321",
+      "padrao": { "regex": "\\(\\d{2}\\) 9\\d{4}-\\d{4}", "mensagem": "Use o formato (11) 98765-4321." }
+    },
+    {
+      "id": "nascimento",
+      "rotulo": "Data de nascimento",
+      "tipo": "data",
+      "descricao": "Data de nascimento da pessoa responsável. O cadastro exige maioridade.",
+      "obrigatorio": true,
+      "min": "1900-01-01",
+      "max": "2008-12-31",
+      "condicao": { "campo": "tipo_pessoa", "operador": "igual", "valor": "pf" }
+    },
+    {
+      "id": "interesses",
+      "rotulo": "Interesses",
+      "tipo": "multipla",
+      "descricao": "Assuntos das ofertas que a pessoa quer receber. Marque até três.",
+      "min": 1,
+      "max": 3,
+      "opcoes": [
+        { "valor": "papelaria", "rotulo": "Papelaria" },
+        { "valor": "informatica", "rotulo": "Informática" },
+        { "valor": "moveis", "rotulo": "Móveis de escritório" },
+        { "valor": "limpeza", "rotulo": "Limpeza" }
+      ]
+    },
+    {
+      "id": "origem",
+      "rotulo": "Como conheceu a loja",
+      "tipo": "selecao",
+      "descricao": "Canal pelo qual o cliente chegou até a loja.",
+      "opcoes": [
+        { "valor": "indicacao", "rotulo": "Indicação" },
+        { "valor": "busca", "rotulo": "Busca na internet" },
+        { "valor": "redes", "rotulo": "Redes sociais" },
+        { "valor": "outro", "rotulo": "Outro" }
+      ]
+    },
+    {
+      "id": "origem_outro",
+      "rotulo": "Qual outro canal",
+      "tipo": "texto",
+      "descricao": "Descreva o canal quando não estiver na lista. Ex.: Feira de negócios",
+      "obrigatorio": true,
+      "min": 3,
+      "max": 80,
+      "condicao": { "campo": "origem", "operador": "igual", "valor": "outro" }
+    },
+    {
+      "id": "comprovante",
+      "rotulo": "Comprovante de endereço",
+      "tipo": "upload",
+      "descricao": "Conta de consumo ou extrato dos últimos três meses, em PDF ou imagem.",
+      "obrigatorio": true,
+      "extensoes": [".pdf", ".jpg", ".png"],
+      "tamanhoMaximoKb": 2048
+    }
+  ]
+}
